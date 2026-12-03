@@ -1,0 +1,21 @@
+GET http://localhost:3005/ordenes
+###
+
+GET http://localhost:3005/ordenes/1
+
+###
+
+GET http://localhost:3005/ordenes/usuario/2
+
+###
+
+POST http://localhost:3005/ordenes
+Content-Type: application/json
+
+{
+  "usuarioId": 2,
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 3, "cantidad": 1 }
+  ]
+}

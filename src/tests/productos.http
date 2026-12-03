@@ -1,0 +1,34 @@
+GET http://localhost:3005/productos
+###
+
+GET http://localhost:3005/productos/6
+
+###
+POST http://localhost:3005/productos/
+Content-Type: application/json
+
+{
+  "imagen": "https://oechsle.vteximg.com.br/arquivos/ids/27183672-1000-1000/3203595.jpg",
+  "marca": "EA Sports",
+  "nombre": "EAFC 27",
+  "descuento": "-10%",
+  "precio": 270,
+  "precioOriginal": 300
+}
+
+###
+PUT http://localhost:3005/productos/
+Content-Type: application/json
+
+{
+  "id": 5,
+  "imagen": "https://oechsle.vteximg.com.br/arquivos/ids/27183672-1000-1000/3203595.jpg",
+  "marca": "EA SPORTS",
+  "nombre": "EAFC 27",
+  "descuento": "-10%",
+  "precio": 270,
+  "precioOriginal": 300
+}
+
+###
+DELETE http://localhost:3005/productos/6
