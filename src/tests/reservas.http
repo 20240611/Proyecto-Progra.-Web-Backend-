@@ -1,0 +1,23 @@
+# @name loginEst
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "20221540@aloe.ulima.edu.pe", "clave": "123456" }
+
+###
+@token = {{loginEst.response.body.token}}
+
+### Crear reserva (Confirmada si hay unidades libres, si no queda En espera)
+POST http://localhost:3005/reservas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "equipoId": "EQ-006", "inicio": "2026-12-15", "fin": "2026-12-17" }
+
+###
+GET http://localhost:3005/reservas
+Authorization: Bearer {{token}}
+
+###
+PATCH http://localhost:3005/reservas/1/cancelar
+Authorization: Bearer {{token}}

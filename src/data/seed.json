@@ -1,0 +1,623 @@
+{
+  "usuarios": [
+    {
+      "id": "USR-001",
+      "codigo": "20221540",
+      "nombre": "Valeria Mendoza",
+      "correo": "20221540@aloe.ulima.edu.pe",
+      "clave": "123456",
+      "rol": "estudiante",
+      "carrera": "Ingeniería de Sistemas",
+      "ciclo": "7",
+      "estado": "activo",
+      "deuda": 0
+    },
+    {
+      "id": "USR-002",
+      "codigo": "20210988",
+      "nombre": "Carlos Paredes",
+      "correo": "20210988@aloe.ulima.edu.pe",
+      "clave": "123456",
+      "rol": "estudiante",
+      "carrera": "Ingeniería Industrial",
+      "ciclo": "8",
+      "estado": "activo",
+      "deuda": 35
+    },
+    {
+      "id": "USR-003",
+      "codigo": "20204412",
+      "nombre": "Diego Torres",
+      "correo": "20204412@aloe.ulima.edu.pe",
+      "clave": "123456",
+      "rol": "estudiante",
+      "carrera": "Comunicación",
+      "ciclo": "9",
+      "estado": "bloqueado",
+      "motivoBloqueo": "Retraso reiterado en devolución de cámara",
+      "deuda": 50
+    },
+    {
+      "id": "USR-ENC-01",
+      "codigo": "ENC-1001",
+      "nombre": "Ing. Roberto Salazar",
+      "correo": "rsalazar@ulima.edu.pe",
+      "clave": "123456",
+      "rol": "encargado",
+      "almacenAsignado": "Almacén H-102",
+      "estado": "activo",
+      "deuda": 0
+    }
+  ],
+  "equipos": [
+    {
+      "id": "EQ-001",
+      "nombre": "Osciloscopio TBS1052B",
+      "marca": "Tektronix",
+      "modelo": "TBS1052B",
+      "categoria": "Medición",
+      "descripcion": "Osciloscopio de almacenamiento digital de 50 MHz, 2 canales y pantalla a color.",
+      "imagenUrl": "/imagenes/osciloscopio.webp",
+      "accesorios": [
+        "2 Sondas pasivas",
+        "Cable de poder",
+        "Cable USB"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 15
+      }
+    },
+    {
+      "id": "EQ-002",
+      "nombre": "Cámara Canon EOS 90D",
+      "marca": "Canon",
+      "modelo": "EOS 90D",
+      "categoria": "Audiovisual",
+      "descripcion": "Cámara DSLR de 32.5 MP con lente 18-135mm para proyectos de fotografía y video 4K.",
+      "imagenUrl": "/imagenes/camara.avif",
+      "accesorios": [
+        "Lente 18-135mm",
+        "Batería LP-E6N",
+        "Cargador",
+        "Maletín"
+      ],
+      "condiciones": {
+        "diasMaximos": 5,
+        "requiereDocente": true,
+        "renovable": false,
+        "penalidadDia": 20
+      }
+    },
+    {
+      "id": "EQ-003",
+      "nombre": "Kit de robótica Arduino Mega",
+      "marca": "Arduino",
+      "modelo": "Mega 2560",
+      "categoria": "Robótica",
+      "descripcion": "Kit completo con placa Mega 2560, sensores ultrasónicos, servomotores y protoboard.",
+      "imagenUrl": "/imagenes/arduino.jpg",
+      "accesorios": [
+        "Placa Mega 2560",
+        "Cable USB-B",
+        "Caja de sensores",
+        "Protoboard"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 10
+      }
+    },
+    {
+      "id": "EQ-004",
+      "nombre": "Multímetro Fluke 117",
+      "marca": "Fluke",
+      "modelo": "117",
+      "categoria": "Medición",
+      "descripcion": "Multímetro de verdadero valor eficaz con detección de voltaje sin contacto.",
+      "imagenUrl": "/imagenes/multimetro.webp",
+      "accesorios": [
+        "Puntas de prueba TL75",
+        "Funda protectora"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 10
+      }
+    },
+    {
+      "id": "EQ-005",
+      "nombre": "Tableta gráfica Wacom Intuos",
+      "marca": "Wacom",
+      "modelo": "CTL-4100",
+      "categoria": "Cómputo",
+      "descripcion": "Tableta digitalizadora compacta con lápiz sensible a la presión para dibujo técnico.",
+      "imagenUrl": "/imagenes/tableta.webp",
+      "accesorios": [
+        "Lápiz digital",
+        "Cable USB",
+        "Estuche"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 15
+      }
+    },
+    {
+      "id": "EQ-006",
+      "nombre": "Analizador de redes portátil",
+      "marca": "NetAlly",
+      "modelo": "LinkRunner",
+      "categoria": "Redes",
+      "descripcion": "Verificador de cableado Ethernet y certificación básica de enlaces de red.",
+      "imagenUrl": "/imagenes/analisador.webp",
+      "accesorios": [
+        "Estuche rígido",
+        "Cargador y cable de red",
+        "Batería de repuesto"
+      ],
+      "condiciones": {
+        "diasMaximos": 5,
+        "requiereDocente": true,
+        "renovable": false,
+        "penalidadDia": 20
+      }
+    },
+    {
+      "id": "EQ-007",
+      "nombre": "Trípode profesional Manfrotto",
+      "marca": "Manfrotto",
+      "modelo": "MT055",
+      "categoria": "Audiovisual",
+      "descripcion": "Trípode de aluminio de 3 secciones con cabezal fluido para cámara fotográfica o video.",
+      "imagenUrl": "/imagenes/tripode.webp",
+      "accesorios": [
+        "Cabezal fluido",
+        "Zapata rápida",
+        "Funda de transporte"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 10
+      }
+    },
+    {
+      "id": "EQ-008",
+      "nombre": "Fuente de poder regulable",
+      "marca": "Korad",
+      "modelo": "KA3005P",
+      "categoria": "Lab. de física",
+      "descripcion": "Fuente de alimentación DC programable de precisión 0-30V / 0-5A.",
+      "imagenUrl": "/imagenes/fuente.jpg",
+      "accesorios": [
+        "Cable de poder",
+        "Cables banana-cocodrilo"
+      ],
+      "condiciones": {
+        "diasMaximos": 7,
+        "requiereDocente": false,
+        "renovable": true,
+        "penalidadDia": 15
+      }
+    },
+    {
+      "id": "EQ-009",
+      "nombre": "Laptop Dell Latitude 5420",
+      "marca": "Dell",
+      "modelo": "Latitude 5420",
+      "categoria": "Cómputo",
+      "descripcion": "Portátil Intel Core i7 con software de ingeniería, CAD y simulación instalado.",
+      "imagenUrl": "/imagenes/laptop.webp",
+      "accesorios": [
+        "Cargador original 65W",
+        "Mouse inalámbrico",
+        "Maletín"
+      ],
+      "condiciones": {
+        "diasMaximos": 15,
+        "requiereDocente": true,
+        "renovable": false,
+        "penalidadDia": 25
+      }
+    },
+    {
+      "id": "EQ-010",
+      "nombre": "Proyector Epson PowerLite X49",
+      "marca": "Epson",
+      "modelo": "PowerLite X49",
+      "categoria": "Audiovisual",
+      "descripcion": "Proyector multimedia 3600 lúmenes XGA con entradas HDMI y VGA.",
+      "imagenUrl": "/imagenes/proyector.jpg",
+      "accesorios": [
+        "Control remoto",
+        "Cable HDMI",
+        "Cable de poder",
+        "Maletín"
+      ],
+      "condiciones": {
+        "diasMaximos": 3,
+        "requiereDocente": false,
+        "renovable": false,
+        "penalidadDia": 20
+      }
+    }
+  ],
+  "unidades": [
+    {
+      "codigo": "INV-OSC-0042",
+      "equipoId": "EQ-001",
+      "ubicacion": "Almacén H-102 · anaquel 3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-OSC-0043",
+      "equipoId": "EQ-001",
+      "ubicacion": "Almacén H-102 · anaquel 3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-OSC-0046",
+      "equipoId": "EQ-001",
+      "ubicacion": "Almacén N-005",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-OSC-002",
+      "equipoId": "EQ-001",
+      "ubicacion": "Lab. Electrónica H-210",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo vigente"
+    },
+    {
+      "codigo": "INV-OSC-0045",
+      "equipoId": "EQ-001",
+      "ubicacion": "Servicio técnico",
+      "estado": "mantenimiento",
+      "motivoEstado": "Sonda 2 con falso contacto"
+    },
+    {
+      "codigo": "INV-CAM-0009",
+      "equipoId": "EQ-002",
+      "ubicacion": "Vitrina B2",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-CAM-0010",
+      "equipoId": "EQ-002",
+      "ubicacion": "Vitrina B2",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-CAM-0011",
+      "equipoId": "EQ-002",
+      "ubicacion": "Taller mantenimiento",
+      "estado": "mantenimiento",
+      "motivoEstado": "Limpieza de sensor"
+    },
+    {
+      "codigo": "INV-CAM-001",
+      "equipoId": "EQ-002",
+      "ubicacion": "Vitrina B2",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo vencido"
+    },
+    {
+      "codigo": "INV-ARD-0013",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-ARD-0014",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-ARD-0015",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-ARD-0016",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-ARD-0017",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-ARD-0018",
+      "equipoId": "EQ-003",
+      "ubicacion": "Estante C3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-MUL-0021",
+      "equipoId": "EQ-004",
+      "ubicacion": "Taller Mantenimiento",
+      "estado": "mantenimiento",
+      "motivoEstado": "Calibración de fusible interno"
+    },
+    {
+      "codigo": "INV-MUL-0022",
+      "equipoId": "EQ-004",
+      "ubicacion": "Estante A2",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-MUL-0023",
+      "equipoId": "EQ-004",
+      "ubicacion": "Estante A2",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-TAB-0003",
+      "equipoId": "EQ-005",
+      "ubicacion": "Estante D1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-TAB-0004",
+      "equipoId": "EQ-005",
+      "ubicacion": "Estante D1",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-TAB-0005",
+      "equipoId": "EQ-005",
+      "ubicacion": "Estante D1",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-RED-0001",
+      "equipoId": "EQ-006",
+      "ubicacion": "Estante E1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-RED-0002",
+      "equipoId": "EQ-006",
+      "ubicacion": "Estante E1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-RED-0003",
+      "equipoId": "EQ-006",
+      "ubicacion": "Depósito",
+      "estado": "baja",
+      "motivoEstado": "Puerto dañado"
+    },
+    {
+      "codigo": "INV-TRI-0006",
+      "equipoId": "EQ-007",
+      "ubicacion": "Vitrina B3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-TRI-0007",
+      "equipoId": "EQ-007",
+      "ubicacion": "Vitrina B3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-TRI-0008",
+      "equipoId": "EQ-007",
+      "ubicacion": "Vitrina B3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-TRI-0009",
+      "equipoId": "EQ-007",
+      "ubicacion": "Vitrina B3",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-TRI-0010",
+      "equipoId": "EQ-007",
+      "ubicacion": "Vitrina B3",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-FUE-0031",
+      "equipoId": "EQ-008",
+      "ubicacion": "Lab. Física",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-FUE-0032",
+      "equipoId": "EQ-008",
+      "ubicacion": "Lab. Física",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-FUE-0033",
+      "equipoId": "EQ-008",
+      "ubicacion": "Lab. Física",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-FUE-0034",
+      "equipoId": "EQ-008",
+      "ubicacion": "Taller Mantenimiento",
+      "estado": "mantenimiento",
+      "motivoEstado": "Revisión de potenciómetro"
+    },
+    {
+      "codigo": "INV-LAP-0050",
+      "equipoId": "EQ-009",
+      "ubicacion": "Gabinete F1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-LAP-0051",
+      "equipoId": "EQ-009",
+      "ubicacion": "Gabinete F1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-LAP-0052",
+      "equipoId": "EQ-009",
+      "ubicacion": "Gabinete F1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-LAP-0053",
+      "equipoId": "EQ-009",
+      "ubicacion": "Gabinete F1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-LAP-0054",
+      "equipoId": "EQ-009",
+      "ubicacion": "Gabinete F1",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-PRO-0060",
+      "equipoId": "EQ-010",
+      "ubicacion": "Vitrina B4",
+      "estado": "disponible",
+      "motivoEstado": "Operativo"
+    },
+    {
+      "codigo": "INV-PRO-0061",
+      "equipoId": "EQ-010",
+      "ubicacion": "Vitrina B4",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-PRO-0062",
+      "equipoId": "EQ-010",
+      "ubicacion": "Vitrina B4",
+      "estado": "prestada",
+      "motivoEstado": "Préstamo en curso"
+    },
+    {
+      "codigo": "INV-PRO-0063",
+      "equipoId": "EQ-010",
+      "ubicacion": "Taller Mantenimiento",
+      "estado": "mantenimiento",
+      "motivoEstado": "Cambio de lámpara"
+    }
+  ],
+  "solicitudes": [
+    {
+      "id": "SOL-101",
+      "codigoPrestamo": null,
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-001",
+      "unidadCodigo": null,
+      "fechaInicio": "2026-12-04",
+      "fechaFin": "2026-12-06",
+      "curso": "Circuitos Electrónicos II",
+      "motivo": "Medición de señales PWM para el laboratorio calificado 4.",
+      "estado": "enviada",
+      "motivoResolucion": "",
+      "creadoEn": "2026-12-03",
+      "entrega": null,
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-102",
+      "codigoPrestamo": "PRE-2026-0001",
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-001",
+      "unidadCodigo": "INV-OSC-002",
+      "fechaInicio": "2026-12-01",
+      "fechaFin": "2026-12-03",
+      "curso": "Sistemas Digitales",
+      "motivo": "Pruebas de frecuencia en circuito secuencial.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-11-30",
+      "entrega": {
+        "fecha": "2026-12-01",
+        "accesoriosEntregados": [
+          "2 Sondas pasivas",
+          "Cable de poder"
+        ],
+        "observaciones": "Equipo en perfecto estado."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-103",
+      "codigoPrestamo": "PRE-2026-0002",
+      "tipo": "solicitud",
+      "estudianteId": "USR-002",
+      "equipoId": "EQ-002",
+      "unidadCodigo": "INV-CAM-001",
+      "fechaInicio": "2026-11-25",
+      "fechaFin": "2026-11-28",
+      "curso": "Taller de Producción Audiovisual",
+      "motivo": "Grabación de cortometraje documental en exteriores.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada con autorización docente",
+      "creadoEn": "2026-11-24",
+      "entrega": {
+        "fecha": "2026-11-25",
+        "accesoriosEntregados": [
+          "Lente 18-135mm",
+          "Batería LP-E6N",
+          "Cargador",
+          "Maletín"
+        ],
+        "observaciones": "Sin rayones."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    }
+  ]
+}

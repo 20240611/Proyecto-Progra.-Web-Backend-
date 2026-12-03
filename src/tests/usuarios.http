@@ -1,2 +1,10 @@
-GET http://localhost:3005/usuarios
+POST http://localhost:3005/usuarios/registro/estudiante
+Content-Type: application/json
+
+{ "codigo": "20250001", "nombre": "Ana Prueba", "correo": "20250001@aloe.ulima.edu.pe", "clave": "123456", "carrera": "Ingeniería de Sistemas", "ciclo": "5" }
+
 ###
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "20250001@aloe.ulima.edu.pe", "clave": "123456" }

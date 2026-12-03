@@ -1,0 +1,39 @@
+# @name loginEnc
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "rsalazar@ulima.edu.pe", "clave": "123456" }
+
+###
+@token = {{loginEnc.response.body.token}}
+
+###
+GET http://localhost:3005/equipos
+###
+GET http://localhost:3005/equipos/resumen
+###
+GET http://localhost:3005/equipos/EQ-001
+###
+POST http://localhost:3005/equipos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Generador de funciones",
+  "marca": "Rigol",
+  "modelo": "DG1022Z",
+  "categoria": "Medición",
+  "descripcion": "Generador de señales de 25 MHz, 2 canales.",
+  "imagenUrl": "",
+  "accesorios": ["Cable BNC", "Cable USB"],
+  "condiciones": { "diasMaximos": 5, "requiereDocente": false, "renovable": true, "penalidadDia": 10 }
+}
+###
+PUT http://localhost:3005/equipos/EQ-001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "descripcion": "Osciloscopio digital de 50 MHz.", "condiciones": { "diasMaximos": 7, "requiereDocente": false, "renovable": true, "penalidadDia": 15 } }
+###
+DELETE http://localhost:3005/equipos/EQ-011
+Authorization: Bearer {{token}}

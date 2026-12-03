@@ -1,0 +1,28 @@
+# @name loginEnc
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "rsalazar@ulima.edu.pe", "clave": "123456" }
+
+###
+@token = {{loginEnc.response.body.token}}
+
+###
+GET http://localhost:3005/unidades?equipoId=EQ-001
+###
+GET http://localhost:3005/unidades?estado=mantenimiento
+###
+POST http://localhost:3005/unidades
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "codigo": "inv-osc-0100", "equipoId": "EQ-001", "ubicacion": "Almacén H-102" }
+###
+PATCH http://localhost:3005/unidades/INV-OSC-0100/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "estado": "mantenimiento", "motivoEstado": "Calibración" }
+###
+DELETE http://localhost:3005/unidades/INV-OSC-0100
+Authorization: Bearer {{token}}

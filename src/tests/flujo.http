@@ -1,0 +1,66 @@
+### 1. Login encargado  (REST Client de VS Code)
+# @name loginEnc
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "rsalazar@ulima.edu.pe", "clave": "123456" }
+
+###
+@tokenEnc = {{loginEnc.response.body.token}}
+
+### 2. Login estudiante
+# @name loginEst
+POST http://localhost:3005/usuarios/login
+Content-Type: application/json
+
+{ "correo": "20221540@aloe.ulima.edu.pe", "clave": "123456" }
+
+###
+@tokenEst = {{loginEst.response.body.token}}
+
+### 3. Estudiante crea una solicitud (ajusta las fechas: no pueden ser anteriores a hoy)
+# @name nuevaSol
+POST http://localhost:3005/solicitudes
+Authorization: Bearer {{tokenEst}}
+Content-Type: application/json
+
+{ "equipoId": "EQ-003", "fechaInicio": "2026-12-10", "fechaFin": "2026-12-12", "curso": "Robótica", "motivo": "Prototipo de robot seguidor de línea." }
+
+###
+@solId = {{nuevaSol.response.body.id}}
+
+### 4. Encargado: unidades libres para esas fechas
+GET http://localhost:3005/solicitudes/unidades-libres?equipoId=EQ-003&fechaInicio=2026-12-10&fechaFin=2026-12-12
+Authorization: Bearer {{tokenEnc}}
+
+### 5. Aprobar (usa un código devuelto en el paso 4)
+PATCH http://localhost:3005/solicitudes/{{solId}}/aprobar
+Authorization: Bearer {{tokenEnc}}
+Content-Type: application/json
+
+{ "unidadCodigo": "INV-ARD-0013", "motivo": "Aprobada" }
+
+### 6. Entregar
+PATCH http://localhost:3005/solicitudes/{{solId}}/entregar
+Authorization: Bearer {{tokenEnc}}
+Content-Type: application/json
+
+{ "accesoriosEntregados": ["Placa Mega 2560", "Cable USB-B"], "observaciones": "Todo conforme." }
+
+### 7. Devolver (con retraso para ver la penalidad)
+PATCH http://localhost:3005/solicitudes/{{solId}}/devolver
+Authorization: Bearer {{tokenEnc}}
+Content-Type: application/json
+
+{ "fechaDevolucion": "2026-12-14", "estadoRetorno": "sin", "observaciones": "" }
+
+### 8. Contadores del menú del encargado
+GET http://localhost:3005/solicitudes/contadores
+Authorization: Bearer {{tokenEnc}}
+
+### 9. Rechazar otra solicitud
+PATCH http://localhost:3005/solicitudes/SOL-101/rechazar
+Authorization: Bearer {{tokenEnc}}
+Content-Type: application/json
+
+{ "motivo": "Equipo reservado para práctica calificada." }
