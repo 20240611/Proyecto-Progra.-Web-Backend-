@@ -1,7 +1,7 @@
 import { Op } from 'sequelize';
 import sequelize from '../config/database.js';
-import { Usuario, Equipo, Reserva } from '../models/relaciones.js';
-import { unidadesLibresEnRango } from './solicitudes.service.js';
+import { Usuario, Equipo, Reserva, Solicitud } from '../models/relaciones.js';
+import { unidadesLibresEnRango, siguienteId } from './solicitudes.service.js';
 import { HttpError } from '../utils/httpError.js';
 import { hoy, esFecha } from '../utils/fechas.js';
 
@@ -76,4 +76,44 @@ const cancelar = async (id, sesion) => {
   });
 };
 
-export default { listar, listaEspera, crear, cancelar };
+const asignar = async (id, { unidadCodigo, motivo } = {}) => {
+  return sequelize.transaction(async (t) => {
+    const reserva = await Reserva.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
+    if (!reserva) throw new HttpError(404, 'Reserva no encontrada.');
+    if (!VIGENTES.includes(reserva.estado) || reserva.solicitudId) {
+      throw new HttpError(409, 'Esta reserva no se puede asignar.');
+    }
+
+    const estudiante = await Usuario.findByPk(reserva.estudianteId, { transaction: t });
+    if (!estudiante) throw new HttpError(404, 'Estudiante no encontrado.');
+    if (estudiante.estado === 'bloqueado') throw new HttpError(403, 'La cuenta del estudiante está bloqueada.');
+    if (estudiante.deuda > 0) throw new HttpError(409, `El estudiante tiene deuda pendiente de S/ ${estudiante.deuda.toFixed(2)}.`);
+
+    const libres = await unidadesLibresEnRango(reserva.equipoId, reserva.inicio, reserva.fin, { excluirReservaId: reserva.id });
+    const codigo = unidadCodigo || libres[0]?.codigo;
+    if (!codigo || !libres.some((u) => u.codigo === codigo)) {
+      throw new HttpError(409, 'No hay unidades disponibles para asignar en esas fechas.');
+    }
+
+    const solId = await siguienteId();
+    const sol = await Solicitud.create({
+      id: solId,
+      tipo: 'reserva',
+      estudianteId: reserva.estudianteId,
+      equipoId: reserva.equipoId,
+      unidadCodigo: codigo,
+      fechaInicio: reserva.inicio,
+      fechaFin: reserva.fin,
+      curso: 'Reserva asignada desde lista de espera',
+      motivo: String(motivo || 'Asignada desde lista de espera').trim(),
+      estado: 'aprobada',
+      motivoResolucion: String(motivo || 'Aprobada desde lista de espera').trim(),
+      creadoEn: hoy()
+    }, { transaction: t });
+
+    await reserva.update({ estado: 'Confirmada', solicitudId: solId }, { transaction: t });
+    return { reserva, solicitud: sol };
+  });
+};
+
+export default { listar, listaEspera, crear, cancelar, asignar };

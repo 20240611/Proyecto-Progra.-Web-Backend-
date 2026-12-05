@@ -4,5 +4,6 @@ const listar = async (req, res) => res.json(await service.listar(req.sesion, req
 const listaEspera = async (req, res) => res.json(await service.listaEspera());
 const crear = async (req, res) => res.status(201).json(await service.crear(req.body, req.sesion));
 const cancelar = async (req, res) => res.json(await service.cancelar(req.params.id, req.sesion));
+const asignar = async (req, res) => res.json(await service.asignar(req.params.id, req.body));
 
-export default { listar, listaEspera, crear, cancelar };
+export default { listar, listaEspera, crear, cancelar, asignar };

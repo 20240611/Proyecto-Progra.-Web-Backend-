@@ -36,7 +36,15 @@ export async function unidadesLibresEnRango(equipoId, inicio, fin, { excluirSoli
   if (excluirReservaId) whereRes.id = { [Op.ne]: excluirReservaId };
   const reservasSinUnidad = await Reserva.count({ where: whereRes });
 
-  return unidades.filter((u) => !ocupados.has(u.codigo)).slice(reservasSinUnidad);
+  const prestadasConSolicitud = new Set(
+    (await Solicitud.findAll({ where: { equipoId, estado: 'entregada' }, attributes: ['unidadCodigo'], raw: true }))
+      .map((s) => s.unidadCodigo)
+      .filter(Boolean)
+  );
+
+  return unidades
+    .filter((u) => !ocupados.has(u.codigo) && (u.estado !== 'prestada' || prestadasConSolicitud.has(u.codigo)))
+    .slice(reservasSinUnidad);
 }
 
 async function obtenerSolicitud(id, opciones = {}) {
@@ -57,7 +65,7 @@ function exigirSinDeuda(usuario, mensaje) {
   }
 }
 
-async function siguienteId() {
+export async function siguienteId() {
   const ids = (await Solicitud.findAll({ attributes: ['id'], raw: true })).map((s) => s.id);
   const max = ids.reduce((m, id) => Math.max(m, Number(String(id).replace(/\D/g, '')) || 0), 100);
   return `SOL-${max + 1}`;
@@ -195,12 +203,29 @@ const aprobar = async (id, { unidadCodigo, motivo } = {}) => {
   exigirEstado(sol, ['enviada', 'lista_espera'], 'aprobar');
   if (!unidadCodigo) throw new HttpError(400, 'Debe asignar una unidad disponible.');
 
+  let reservaAsociada = await Reserva.findOne({ where: { solicitudId: sol.id } });
+  if (!reservaAsociada) {
+    reservaAsociada = await Reserva.findOne({
+      where: {
+        equipoId: sol.equipoId,
+        estudianteId: sol.estudianteId,
+        estado: 'Confirmada',
+        solicitudId: null,
+        inicio: { [Op.lte]: sol.fechaFin },
+        fin: { [Op.gte]: sol.fechaInicio }
+      }
+    });
+  }
+
   const libres = await unidadesLibresEnRango(sol.equipoId, sol.fechaInicio, sol.fechaFin, {
     excluirSolicitudId: sol.id,
-    excluirReservaId: (await Reserva.findOne({ where: { solicitudId: sol.id } }))?.id
+    excluirReservaId: reservaAsociada?.id
   });
   if (!libres.some((u) => u.codigo === unidadCodigo)) {
     throw new HttpError(409, 'La unidad indicada no está disponible para esas fechas.');
+  }
+  if (reservaAsociada && !reservaAsociada.solicitudId) {
+    await reservaAsociada.update({ solicitudId: sol.id });
   }
   return sol.update({ estado: 'aprobada', unidadCodigo, motivoResolucion: texto(motivo) || 'Aprobada' });
 };
@@ -212,11 +237,21 @@ const rechazar = async (id, { motivo } = {}) => {
   return sol.update({ estado: 'rechazada', motivoResolucion: texto(motivo) });
 };
 
+async function promoverReservasEspera(equipoId, t) {
+  const espera = await Reserva.findAll({ where: { equipoId, estado: 'En espera' }, order: [['id', 'ASC']], transaction: t });
+  for (const r of espera) {
+    const libres = await unidadesLibresEnRango(equipoId, r.inicio, r.fin);
+    if (libres.length > 0) await r.update({ estado: 'Confirmada' }, { transaction: t });
+  }
+}
+
 const cancelar = async (id, sesion) => {
   const sol = await obtenerSolicitud(id);
   if (sesion.rol === 'estudiante' && sol.estudianteId !== sesion.id) throw new HttpError(403, 'No tienes permisos para esta operación.');
   exigirEstado(sol, ['enviada', 'lista_espera', 'aprobada'], 'cancelar');
-  return sol.update({ estado: 'cancelada', motivoResolucion: 'Cancelada por el usuario' });
+  const res = await sol.update({ estado: 'cancelada', motivoResolucion: 'Cancelada por el usuario' });
+  await promoverReservasEspera(sol.equipoId);
+  return res;
 };
 
 const entregar = async (id, { accesoriosEntregados, observaciones, fechaEntrega } = {}) => {
@@ -273,6 +308,7 @@ const devolver = async (id, { fechaDevolucion, estadoRetorno, accesoriosDevuelto
     }
 
     await Reserva.update({ estado: 'Completada' }, { where: { solicitudId: sol.id }, transaction: t });
+    await promoverReservasEspera(sol.equipoId, t);
 
     return sol.update({
       estado: 'devuelta',
