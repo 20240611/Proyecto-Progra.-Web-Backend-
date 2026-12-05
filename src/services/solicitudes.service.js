@@ -285,7 +285,7 @@ const devolver = async (id, { fechaDevolucion, estadoRetorno, accesoriosDevuelto
   const retorno = estadoRetorno || 'sin';
   if (!ESTADOS_RETORNO.includes(retorno)) throw new HttpError(400, 'Estado de retorno inválido (sin, danado, faltante).');
 
-  return sequelize.transaction(async (t) => {
+  const resultado = await sequelize.transaction(async (t) => {
     const sol = await obtenerSolicitud(id, { transaction: t, lock: t.LOCK.UPDATE });
     exigirEstado(sol, ['entregada'], 'registrar la devolución');
 
@@ -308,7 +308,6 @@ const devolver = async (id, { fechaDevolucion, estadoRetorno, accesoriosDevuelto
     }
 
     await Reserva.update({ estado: 'Completada' }, { where: { solicitudId: sol.id }, transaction: t });
-    await promoverReservasEspera(sol.equipoId, t);
 
     return sol.update({
       estado: 'devuelta',
@@ -322,6 +321,14 @@ const devolver = async (id, { fechaDevolucion, estadoRetorno, accesoriosDevuelto
       }
     }, { transaction: t });
   });
+
+  // Ya confirmada la devolución, la unidad figura libre: ahora sí se puede promover la espera.
+  try {
+    await promoverReservasEspera(resultado.equipoId);
+  } catch (err) {
+    console.error('No se pudo promover la lista de espera:', err.message);
+  }
+  return resultado;
 };
 
 const renovar = async (id, { nuevaFechaFin } = {}) => {
