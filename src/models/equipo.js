@@ -11,7 +11,7 @@ const Equipo = sequelize.define('equipo', {
   modelo: { type: DataTypes.STRING, allowNull: false },
   categoria: { type: DataTypes.STRING, allowNull: false },
   descripcion: { type: DataTypes.TEXT, allowNull: false, defaultValue: '' },
-  imagenUrl: { type: DataTypes.STRING, allowNull: false, defaultValue: '' },
+  imagenUrl: {  type: DataTypes.TEXT,  allowNull: false,  defaultValue: ''},
   accesorios: { type: DataTypes.ARRAY(DataTypes.STRING), allowNull: false, defaultValue: [] },
   condiciones: {
     type: DataTypes.JSONB,

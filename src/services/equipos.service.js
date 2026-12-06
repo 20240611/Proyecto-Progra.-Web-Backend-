@@ -113,14 +113,40 @@ const actualizarEquipo = async (id, d) => {
 
 const eliminarEquipo = async (id) => {
   const equipo = await Equipo.findByPk(id);
-  if (!equipo) throw new HttpError(404, 'Equipo no encontrado.');
-  const prestadas = await Unidad.count({ where: { equipoId: id, estado: 'prestada' } });
-  if (prestadas > 0) throw new HttpError(409, 'No se puede eliminar un equipo con unidades actualmente prestadas.');
-  const activas = await Solicitud.count({ where: { equipoId: id, estado: ['enviada', 'lista_espera', 'aprobada', 'entregada'] } });
-  const reservas = await Reserva.count({ where: { equipoId: id, estado: ['Confirmada', 'En espera'] } });
-  if (activas + reservas > 0) throw new HttpError(409, 'No se puede eliminar: el equipo tiene solicitudes o reservas vigentes.');
+
+  if (!equipo) {
+    throw new HttpError(404, 'Equipo no encontrado.');
+  }
+
+  const prestadas = await Unidad.count({
+    where: { equipoId: id, estado: 'prestada' }
+  });
+
+  if (prestadas > 0) {
+    throw new HttpError(409, 'No se puede eliminar un equipo con unidades actualmente prestadas.');
+  }
+
+  const solicitudes = await Solicitud.count({
+    where: { equipoId: id }
+  });
+
+  const reservas = await Reserva.count({
+    where: { equipoId: id }
+  });
+
+  if (solicitudes + reservas > 0) {
+    throw new HttpError(
+      409,
+      'No se puede eliminar: el equipo tiene un historial de solicitudes o reservas.'
+    );
+  }
+
   await sequelize.transaction(async (t) => {
-    await Unidad.destroy({ where: { equipoId: id }, transaction: t });
+    await Unidad.destroy({
+      where: { equipoId: id },
+      transaction: t
+    });
+
     await equipo.destroy({ transaction: t });
   });
 };
