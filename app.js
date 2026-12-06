@@ -9,7 +9,7 @@ import solicitudesRouter from './src/routes/solicitudes.routes.js'
 import reservasRouter from './src/routes/reservas.routes.js'
 
 const app = express()
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: '2mb' }));
 app.use(cors());
 app.use((req, res, next) => { req.body ??= {}; next(); });   // Express 5: body es undefined si no se envía JSON
 
