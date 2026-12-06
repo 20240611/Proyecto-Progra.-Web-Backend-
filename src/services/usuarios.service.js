@@ -1,6 +1,9 @@
 import { Usuario } from '../models/relaciones.js';
 import { hashClave, verificarClave, crearToken } from '../utils/seguridad.js';
 import { HttpError } from '../utils/httpError.js';
+import RepositoryBase from '../repositories/RepositoryBase.js';
+
+const usuarioRepository = new RepositoryBase(Usuario);
 
 const texto = (v) => String(v ?? '').trim();
 
@@ -21,11 +24,11 @@ async function crearUsuario(datos, rol) {
   if (rol === 'estudiante' && !texto(datos.codigo)) errores.codigo = 'El código de estudiante es obligatorio.';
   if (Object.keys(errores).length) throw new HttpError(400, 'Datos inválidos.', errores);
 
-  if (await Usuario.findOne({ where: { correo } })) throw new HttpError(409, 'El correo ya se encuentra registrado.');
+  if (await usuarioRepository.findOneBy({ where: { correo } })) throw new HttpError(409, 'El correo ya se encuentra registrado.');
   const codigo = texto(datos.codigo) || `ENC-${Math.floor(1000 + Math.random() * 9000)}`;
-  if (await Usuario.findOne({ where: { codigo } })) throw new HttpError(409, 'El código ya se encuentra registrado.');
+  if (await usuarioRepository.findOneBy({ where: { codigo } })) throw new HttpError(409, 'El código ya se encuentra registrado.');
 
-  return Usuario.create({
+  return usuarioRepository.create({
     id: `USR-${Date.now()}`,
     codigo,
     nombre: texto(datos.nombre),
@@ -44,7 +47,7 @@ const registrarEstudiante = (datos) => crearUsuario(datos, 'estudiante');
 const registrarEncargado = (datos) => crearUsuario(datos, 'encargado');
 
 const login = async ({ correo, clave }) => {
-  const usuario = await Usuario.findOne({ where: { correo: texto(correo).toLowerCase() } });
+  const usuario = await usuarioRepository.findOneBy({ where: { correo: texto(correo).toLowerCase() } });
   if (!usuario || !verificarClave(clave, usuario.clave)) throw new HttpError(401, 'Credenciales incorrectas.');
   if (usuario.estado === 'bloqueado') {
     throw new HttpError(403, `Cuenta bloqueada: ${usuario.motivoBloqueo || 'Incumplimiento registrado.'}`);
@@ -56,12 +59,12 @@ const listar = async ({ rol, estado } = {}) => {
   const where = {};
   if (rol) where.rol = rol;
   if (estado) where.estado = estado;
-  return Usuario.findAll({ where, order: [['nombre', 'ASC']] });
+  return usuarioRepository.findAll({ where, order: [['nombre', 'ASC']] });
 };
 
 const obtener = async (id, sesion) => {
   if (sesion.rol !== 'encargado' && sesion.id !== id) throw new HttpError(403, 'No tienes permisos para esta operación.');
-  const usuario = await Usuario.findByPk(id);
+  const usuario = await usuarioRepository.findByPk(id);
   if (!usuario) throw new HttpError(404, 'Usuario no encontrado.');
   return usuario;
 };
@@ -69,7 +72,7 @@ const obtener = async (id, sesion) => {
 const actualizar = async (id, cambios, sesion) => {
   const esEncargado = sesion.rol === 'encargado';
   if (!esEncargado && sesion.id !== id) throw new HttpError(403, 'No tienes permisos para esta operación.');
-  const usuario = await Usuario.findByPk(id);
+  const usuario = await usuarioRepository.findByPk(id);
   if (!usuario) throw new HttpError(404, 'Usuario no encontrado.');
 
   const permitidos = esEncargado
@@ -87,7 +90,7 @@ const actualizar = async (id, cambios, sesion) => {
   }
   if (datos.nombre !== undefined && !texto(datos.nombre)) throw new HttpError(400, 'El nombre es obligatorio.');
 
-  return usuario.update(datos);
+  return usuarioRepository.updateInstance(usuario,datos);
 };
 
 export default { registrarEstudiante, registrarEncargado, login, listar, obtener, actualizar };

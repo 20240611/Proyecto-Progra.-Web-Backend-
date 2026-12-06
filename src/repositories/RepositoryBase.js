@@ -1,60 +1,65 @@
 class RepositoryBase {
-  constructor(model){
+  constructor(model) {
     this.model = model;
   }
 
-  async findAll() {
-    try {
-        return await this.model.findAll();
-    } catch (error) {
-      console.log(error);
-      return null;
-    } 
+  async findAll(options = {}) {
+    return await this.model.findAll(options);
   }
 
-  async create(payload) {
-    try {
-        return await this.model.create(payload);
-    } catch (error) {
-      console.log(error);
-      return null;
-    } 
+  async findByPk(id, options = {}) {
+    return await this.model.findByPk(id, options);
   }
 
-  async findOne(id) {
-    try {
-        return await this.model.findOne({
-          where: {
-            id: id
-          }
-        });
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+  async findOne(id, options = {}) {
+    return await this.model.findByPk(id, options);
   }
 
-  async update(payload, id) {
-    try {
-      return await this.model.update(payload, {
-        where: { id: id}
-      })
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+  async findOneBy(options = {}) {
+    return await this.model.findOne(options);
   }
 
-  async remove(id) {
-    try {
-      return await this.model.destroy({
-        where: { id: id}
-      })
-    } catch (error) {
-      console.log(error);
-      return null;
-    }
+  async create(payload, options = {}) {
+    return await this.model.create(payload, options);
+  }
+
+  async update(payload, id, options = {}) {
+    return await this.model.update(payload, {
+      ...options,
+      where: {
+        [this.model.primaryKeyAttribute]: id
+      }
+    });
+  }
+
+  async remove(id, options = {}) {
+    return await this.model.destroy({
+      ...options,
+      where: {
+        [this.model.primaryKeyAttribute]: id
+      }
+    });
+  }
+
+  async count(options = {}) {
+    return await this.model.count(options);
+  }
+
+  async destroy(options = {}) {
+    return await this.model.destroy(options);
+  }
+
+  async updateInstance(instance, payload, options = {}) {
+    return await instance.update(payload, options);
+  }
+
+  async destroyInstance(instance, options = {}) {
+    return await instance.destroy(options);
+  }
+
+  async updateWhere(payload, options = {}) {
+    return await this.model.update(payload, options);
   }
 }
 
-export default RepositoryBase
+export default RepositoryBase;

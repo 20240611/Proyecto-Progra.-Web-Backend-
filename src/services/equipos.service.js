@@ -3,6 +3,12 @@ import sequelize from '../config/database.js';
 import { Equipo, Unidad, Solicitud, Reserva } from '../models/relaciones.js';
 import { ESTADOS } from '../models/unidad.js';
 import { HttpError } from '../utils/httpError.js';
+import RepositoryBase from '../repositories/RepositoryBase.js';
+
+const equipoRepository = new RepositoryBase(Equipo);
+const unidadRepository = new RepositoryBase(Unidad);
+const solicitudRepository = new RepositoryBase(Solicitud);
+const reservaRepository = new RepositoryBase(Reserva);
 
 export const CATEGORIAS = ['Medición', 'Audiovisual', 'Robótica', 'Cómputo', 'Redes', 'Lab. de física'];
 
@@ -108,7 +114,7 @@ const actualizarEquipo = async (id, d) => {
   const equipo = await Equipo.findByPk(id);
   if (!equipo) throw new HttpError(404, 'Equipo no encontrado.');
   const condiciones = await validarEquipo({ ...equipo.toJSON(), ...d }, id);
-  return equipo.update(datosEquipo({ ...equipo.toJSON(), ...d }, condiciones));
+  return equipoRepository.updateInstance(equipo,datosEquipo({ ...equipo.toJSON(), ...d }, condiciones));
 };
 
 const eliminarEquipo = async (id) => {
@@ -147,7 +153,7 @@ const eliminarEquipo = async (id) => {
       transaction: t
     });
 
-    await equipo.destroy({ transaction: t });
+    await equipoRepository.destroyInstance(equipo,{ transaction: t });
   });
 };
 
@@ -193,7 +199,7 @@ const cambiarEstadoUnidad = async (codigo, estado, motivoEstado = '') => {
   if (!TRANSICIONES[unidad.estado].includes(estado)) {
     throw new HttpError(409, `No se puede pasar de "${unidad.estado}" a "${estado}".`);
   }
-  return unidad.update({ estado, motivoEstado: texto(motivoEstado) });
+  return unidadRepository.updateInstance(unidad,{ estado, motivoEstado: texto(motivoEstado) });
 };
 
 const eliminarUnidad = async (codigo) => {
@@ -202,7 +208,7 @@ const eliminarUnidad = async (codigo) => {
   if (unidad.estado === 'prestada') throw new HttpError(409, 'No se puede eliminar: la unidad tiene un préstamo vigente.');
   const asignada = await Solicitud.count({ where: { unidadCodigo: codigo, estado: ['aprobada', 'entregada'] } });
   if (asignada > 0) throw new HttpError(409, 'No se puede eliminar: la unidad está asignada a una solicitud.');
-  await unidad.destroy();
+  await unidadRepository.destroyInstance(unidad);
 };
 
 /* ------------------------- resumen (contadores) ------------------------- */
