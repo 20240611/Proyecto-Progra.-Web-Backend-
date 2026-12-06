@@ -618,6 +618,188 @@
       },
       "devolucion": null,
       "renovaciones": []
+    },
+    {
+      "id": "SOL-104",
+      "codigoPrestamo": "PRE-2026-0003",
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-004",
+      "unidadCodigo": "INV-MUL-0022",
+      "fechaInicio": "2026-12-03",
+      "fechaFin": "2026-12-08",
+      "curso": "Circuitos Eléctricos I",
+      "motivo": "Medición de voltajes y continuidad en tablero de laboratorio.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-02",
+      "entrega": {
+        "fecha": "2026-12-03",
+        "accesoriosEntregados": [
+          "Puntas de prueba TL75",
+          "Funda protectora"
+        ],
+        "observaciones": "Equipo operativo y calibrado."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-105",
+      "codigoPrestamo": "PRE-2026-0004",
+      "tipo": "solicitud",
+      "estudianteId": "USR-002",
+      "equipoId": "EQ-004",
+      "unidadCodigo": "INV-MUL-0023",
+      "fechaInicio": "2026-12-04",
+      "fechaFin": "2026-12-10",
+      "curso": "Automatización Industrial",
+      "motivo": "Pruebas de sensores y fuentes DC en maqueta.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-03",
+      "entrega": {
+        "fecha": "2026-12-04",
+        "accesoriosEntregados": [
+          "Puntas de prueba TL75",
+          "Funda protectora"
+        ],
+        "observaciones": "Sin novedades."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-106",
+      "codigoPrestamo": "PRE-2026-0005",
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-005",
+      "unidadCodigo": "INV-TAB-0004",
+      "fechaInicio": "2026-12-04",
+      "fechaFin": "2026-12-09",
+      "curso": "Diseño Digital",
+      "motivo": "Elaboración de bocetos técnicos para entrega parcial.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-03",
+      "entrega": {
+        "fecha": "2026-12-04",
+        "accesoriosEntregados": [
+          "Lápiz digital",
+          "Cable USB",
+          "Estuche"
+        ],
+        "observaciones": "Superficie sin rayones."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-107",
+      "codigoPrestamo": "PRE-2026-0006",
+      "tipo": "solicitud",
+      "estudianteId": "USR-002",
+      "equipoId": "EQ-005",
+      "unidadCodigo": "INV-TAB-0005",
+      "fechaInicio": "2026-12-05",
+      "fechaFin": "2026-12-11",
+      "curso": "Expresión Gráfica",
+      "motivo": "Ilustración de planos y diagramas del proyecto.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-04",
+      "entrega": {
+        "fecha": "2026-12-05",
+        "accesoriosEntregados": [
+          "Lápiz digital",
+          "Cable USB",
+          "Estuche"
+        ],
+        "observaciones": "Completo."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-108",
+      "codigoPrestamo": "PRE-2026-0007",
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-007",
+      "unidadCodigo": "INV-TRI-0010",
+      "fechaInicio": "2026-12-04",
+      "fechaFin": "2026-12-08",
+      "curso": "Producción Multimedia",
+      "motivo": "Grabación estable de entrevistas en campus.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-03",
+      "entrega": {
+        "fecha": "2026-12-04",
+        "accesoriosEntregados": [
+          "Cabezal fluido",
+          "Zapata rápida",
+          "Funda de transporte"
+        ],
+        "observaciones": "Cabezal y trabas en buen estado."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-109",
+      "codigoPrestamo": "PRE-2026-0008",
+      "tipo": "solicitud",
+      "estudianteId": "USR-001",
+      "equipoId": "EQ-010",
+      "unidadCodigo": "INV-PRO-0061",
+      "fechaInicio": "2026-12-05",
+      "fechaFin": "2026-12-07",
+      "curso": "Proyecto Integrador",
+      "motivo": "Ensayo de exposición de prototipo en aula.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-04",
+      "entrega": {
+        "fecha": "2026-12-05",
+        "accesoriosEntregados": [
+          "Control remoto",
+          "Cable HDMI",
+          "Cable de poder",
+          "Maletín"
+        ],
+        "observaciones": "Lámpara funcionando correctamente."
+      },
+      "devolucion": null,
+      "renovaciones": []
+    },
+    {
+      "id": "SOL-110",
+      "codigoPrestamo": "PRE-2026-0009",
+      "tipo": "solicitud",
+      "estudianteId": "USR-002",
+      "equipoId": "EQ-010",
+      "unidadCodigo": "INV-PRO-0062",
+      "fechaInicio": "2026-12-05",
+      "fechaFin": "2026-12-08",
+      "curso": "Gestión de Operaciones",
+      "motivo": "Presentación de resultados con grupo de trabajo.",
+      "estado": "entregada",
+      "motivoResolucion": "Aprobada",
+      "creadoEn": "2026-12-04",
+      "entrega": {
+        "fecha": "2026-12-05",
+        "accesoriosEntregados": [
+          "Control remoto",
+          "Cable HDMI",
+          "Cable de poder",
+          "Maletín"
+        ],
+        "observaciones": "Sin novedades."
+      },
+      "devolucion": null,
+      "renovaciones": []
     }
   ]
 }

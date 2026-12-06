@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
-const SECRET = process.env.JWT_SECRET || 'cambia-este-secreto-en-produccion';
+const SECRET = process.env.JWT_SECRET || (process.env.NODE_ENV === 'production' ? null : 'cambia-este-secreto-en-produccion');
+if (!SECRET) throw new Error('Configura JWT_SECRET antes de iniciar la API en producción.');
 const DURACION_MS = 8 * 60 * 60 * 1000; // 8 horas
 
 /* ---- contraseñas (scrypt, sin dependencias externas) ---- */

@@ -16,9 +16,10 @@ const lista = (v) => (Array.isArray(v) ? v.map(texto).filter(Boolean) : []);
 // Unidades que se pueden asignar a un equipo en un rango de fechas.
 // Excluye baja/mantenimiento, unidades ya comprometidas (aprobada/entregada, incluidos
 // préstamos vencidos sin devolver) y descuenta las reservas confirmadas sin solicitud.
-export async function unidadesLibresEnRango(equipoId, inicio, fin, { excluirSolicitudId, excluirReservaId } = {}) {
+export async function unidadesLibresEnRango(equipoId, inicio, fin, { excluirSolicitudId, excluirReservaId, transaction } = {}) {
   const unidades = await Unidad.findAll({
     where: { equipoId, estado: { [Op.notIn]: ['baja', 'mantenimiento'] } },
+    transaction,
     order: [['codigo', 'ASC']]
   });
 
@@ -29,15 +30,15 @@ export async function unidadesLibresEnRango(equipoId, inicio, fin, { excluirSoli
     [Op.or]: [{ fechaFin: { [Op.gte]: inicio } }, { estado: 'entregada', fechaFin: { [Op.lt]: hoy() } }]
   };
   if (excluirSolicitudId) whereSol.id = { [Op.ne]: excluirSolicitudId };
-  const ocupantes = await Solicitud.findAll({ where: whereSol });
+  const ocupantes = await Solicitud.findAll({ where: whereSol, transaction });
   const ocupados = new Set(ocupantes.map((s) => s.unidadCodigo).filter(Boolean));
 
   const whereRes = { equipoId, estado: 'Confirmada', solicitudId: null, inicio: { [Op.lte]: fin }, fin: { [Op.gte]: inicio } };
   if (excluirReservaId) whereRes.id = { [Op.ne]: excluirReservaId };
-  const reservasSinUnidad = await Reserva.count({ where: whereRes });
+  const reservasSinUnidad = await Reserva.count({ where: whereRes, transaction });
 
   const prestadasConSolicitud = new Set(
-    (await Solicitud.findAll({ where: { equipoId, estado: 'entregada' }, attributes: ['unidadCodigo'], raw: true }))
+    (await Solicitud.findAll({ where: { equipoId, estado: 'entregada' }, attributes: ['unidadCodigo'], raw: true, transaction }))
       .map((s) => s.unidadCodigo)
       .filter(Boolean)
   );
@@ -240,7 +241,7 @@ const rechazar = async (id, { motivo } = {}) => {
 async function promoverReservasEspera(equipoId, t) {
   const espera = await Reserva.findAll({ where: { equipoId, estado: 'En espera' }, order: [['id', 'ASC']], transaction: t });
   for (const r of espera) {
-    const libres = await unidadesLibresEnRango(equipoId, r.inicio, r.fin);
+    const libres = await unidadesLibresEnRango(equipoId, r.inicio, r.fin, { transaction: t });
     if (libres.length > 0) await r.update({ estado: 'Confirmada' }, { transaction: t });
   }
 }

@@ -6,6 +6,7 @@ const router = express.Router();
 
 router.use(requiereSesion);
 
+router.get('/ocupacion', controller.ocupacion);   // ?equipoId=&inicio=&fin= (cualquier usuario con sesión)
 router.get('/lista-espera', requiereRol('encargado'), controller.listaEspera);
 router.get('/', controller.listar);                       // estudiante: solo las suyas
 router.post('/', requiereRol('estudiante'), controller.crear);   // { equipoId, inicio, fin }

@@ -1,6 +1,6 @@
 import { Op } from 'sequelize';
 import sequelize from '../config/database.js';
-import { Usuario, Equipo, Reserva, Solicitud } from '../models/relaciones.js';
+import { Usuario, Equipo, Reserva, Solicitud, Unidad } from '../models/relaciones.js';
 import { unidadesLibresEnRango, siguienteId } from './solicitudes.service.js';
 import { HttpError } from '../utils/httpError.js';
 import { hoy, esFecha } from '../utils/fechas.js';
@@ -57,7 +57,7 @@ const crear = async ({ equipoId, inicio, fin } = {}, sesion) => {
 async function promoverEspera(equipoId, t) {
   const espera = await Reserva.findAll({ where: { equipoId, estado: 'En espera' }, order: [['id', 'ASC']], transaction: t });
   for (const r of espera) {
-    const libres = await unidadesLibresEnRango(equipoId, r.inicio, r.fin);
+    const libres = await unidadesLibresEnRango(equipoId, r.inicio, r.fin, { transaction: t });
     if (libres.length > 0) await r.update({ estado: 'Confirmada' }, { transaction: t });
   }
 }
@@ -116,4 +116,34 @@ const asignar = async (id, { unidadCodigo, motivo } = {}) => {
   });
 };
 
-export default { listar, listaEspera, crear, cancelar, asignar };
+// Ocupación por día de un equipo (máx. 63 días): { 'YYYY-MM-DD': { reservadas, prestadas, libres } }
+// Son solo cifras agregadas, sin datos de otros estudiantes.
+async function ocupacion({ equipoId, inicio, fin }) {
+  if (!equipoId || !esFecha(inicio) || !esFecha(fin) || fin < inicio || Date.parse(fin) - Date.parse(inicio) > 62 * 86400000) {
+    throw new HttpError(400, 'Indica un equipo y un rango válido de hasta 63 días.');
+  }
+  const [capacidad, reservas, solicitudes] = await Promise.all([
+    Unidad.count({ where: { equipoId, estado: ['disponible', 'prestada'] } }),
+    Reserva.findAll({ where: { equipoId, estado: 'Confirmada', solicitudId: null, inicio: { [Op.lte]: fin }, fin: { [Op.gte]: inicio } } }),
+    Solicitud.findAll({
+      where: {
+        equipoId,
+        estado: ['aprobada', 'entregada'],
+        fechaInicio: { [Op.lte]: fin },
+        [Op.or]: [{ fechaFin: { [Op.gte]: inicio } }, { estado: 'entregada', fechaFin: { [Op.lt]: hoy() } }]
+      }
+    })
+  ]);
+  const dias = {};
+  for (let t = Date.parse(inicio); t <= Date.parse(fin); t += 86400000) {
+    const fecha = new Date(t).toISOString().slice(0, 10);
+    const activas = solicitudes.filter((s) => s.fechaInicio <= fecha &&
+      (s.fechaFin >= fecha || (s.estado === 'entregada' && s.fechaFin < hoy())));
+    const prestadas = activas.filter((s) => s.estado === 'entregada').length;
+    const reservadas = activas.length - prestadas + reservas.filter((r) => r.inicio <= fecha && fecha <= r.fin).length;
+    dias[fecha] = { reservadas, prestadas, libres: Math.max(0, capacidad - reservadas - prestadas) };
+  }
+  return dias;
+}
+
+export default { ocupacion, listar, listaEspera, crear, cancelar, asignar };

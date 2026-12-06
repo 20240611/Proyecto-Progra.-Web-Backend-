@@ -12,7 +12,7 @@ async function main() {
     else
       await sequelize.sync({force: false});
 
-    const PORT = 3005;
+    const PORT = Number(process.env.PORT || 3005);
 
     app.listen(PORT, () =>{
     console.log('Aplicación corriendo en el puerto ' + PORT)
