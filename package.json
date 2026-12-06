@@ -10,7 +10,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node index.js",
     "init": "node index.js --init",
-    "migrate": "node src/data/migrate.js"
+    "migrate": "node src/data/migrate.js",
+    "migrate:relations": "node src/data/migrateRelations.js"
   },
   "dependencies": {
     "body-parser": "^2.4.0",
